@@ -1,383 +1,593 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="robots" content="noindex, nofollow">
-    <title>DEV PDF KING</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>DEV PDF KING</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap');
 
-        :root {
-            --bg-base: #070b14;
-            --bg-surface: #0e1526;
-            --bg-chip: rgba(148, 163, 184, 0.08);
-            --border-line: rgba(148, 163, 184, 0.14);
-            --border-accent: rgba(59, 130, 246, 0.28);
-            --green: #10b981;
-            --red: #ef4444;
-            --violet: #8b5cf6;
-            --cta-bg: #2563eb;
-            --cta-hover: #1d4ed8;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-        }
+    :root {
+      --bg-base: #060a13;
+      --bg-card: rgba(13, 21, 38, 0.86);
+      --bg-inner: rgba(7, 12, 24, 0.78);
+      --border-line: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(59, 130, 246, 0.34);
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-glow: rgba(37, 99, 235, 0.42);
+      --highlight: #10b981;
+      --mesh-a: rgba(37, 99, 235, 0.22);
+      --mesh-b: rgba(16, 185, 129, 0.16);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+    body.theme-pred-pro {
+      --bg-base: #040c0b;
+      --bg-card: rgba(10, 25, 23, 0.88);
+      --bg-inner: rgba(5, 15, 14, 0.82);
+      --border-accent: rgba(16, 185, 129, 0.36);
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-glow: rgba(16, 185, 129, 0.38);
+      --highlight: #34d399;
+      --mesh-a: rgba(16, 185, 129, 0.22);
+      --mesh-b: rgba(6, 182, 212, 0.14);
+    }
 
-        @keyframes pageIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    body.theme-agent-rj26 {
+      --bg-base: #070b14;
+      --bg-card: rgba(16, 23, 42, 0.88);
+      --bg-inner: rgba(9, 14, 28, 0.82);
+      --border-accent: rgba(234, 179, 8, 0.38);
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-glow: rgba(245, 158, 11, 0.38);
+      --highlight: #facc15;
+      --mesh-a: rgba(234, 179, 8, 0.18);
+      --mesh-b: rgba(59, 130, 246, 0.14);
+    }
 
-        @keyframes floatSoft {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-6px);
-            }
-        }
+    body.theme-agent-growth {
+      --bg-base: #080a12;
+      --bg-card: rgba(18, 22, 36, 0.88);
+      --bg-inner: rgba(10, 13, 24, 0.82);
+      --border-accent: rgba(129, 140, 248, 0.36);
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-glow: rgba(99, 102, 241, 0.4);
+      --highlight: #818cf8;
+      --mesh-a: rgba(99, 102, 241, 0.22);
+      --mesh-b: rgba(168, 85, 247, 0.14);
+    }
 
-        @keyframes pulseDot {
-            0%, 100% {
-                opacity: 0.45;
-                transform: scale(0.95);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.08);
-            }
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        body {
-            background: var(--bg-base);
-            background-image:
-                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.14), transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.1), transparent 45%);
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            overflow: hidden;
-            position: relative;
-        }
+    @keyframes meshDrift {
+      0% { transform: translate3d(-4%, -3%, 0) scale(1); }
+      50% { transform: translate3d(4%, 3%, 0) scale(1.08); }
+      100% { transform: translate3d(-4%, -3%, 0) scale(1); }
+    }
 
-        .ambient-orb {
-            position: fixed;
-            border-radius: 999px;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-        .ambient-orb.ready {
-            opacity: 1;
-        }
+    @keyframes borderBreath {
+      0%, 100% { box-shadow: 0 24px 65px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--border-accent); }
+      50% { box-shadow: 0 28px 75px rgba(0, 0, 0, 0.78), 0 0 32px -6px var(--accent-glow); }
+    }
 
-        .orb-left {
-            width: 120px;
-            height: 120px;
-            top: 16%;
-            left: 6%;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.14), transparent 70%);
-            animation: floatSoft 3.6s ease-in-out infinite;
-        }
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      18% { opacity: 0.45; }
+      45% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+      100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+    }
 
-        .orb-right {
-            width: 140px;
-            height: 140px;
-            bottom: 16%;
-            right: 6%;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.16), transparent 70%);
-            animation: floatSoft 4s ease-in-out 0.6s infinite;
-        }
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(14px, -18px, 0) scale(1.06); }
+    }
 
-        .card {
-            width: 100%;
-            max-width: 392px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-accent);
-            border-radius: 18px;
-            padding: 32px 24px;
-            text-align: center;
-            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
-            position: relative;
-            z-index: 5;
-            animation: pageIn 0.24s ease-out both;
-        }
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-16px, 16px, 0) scale(1.05); }
+    }
 
-        .mode-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: var(--bg-chip);
-            border: 1px solid var(--border-line);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-        }
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(0.88); opacity: 0.5; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
 
-        .dots {
-            display: inline-flex;
-            gap: 4px;
-        }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+      transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        .dots span {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            animation: pulseDot 2.2s ease-in-out infinite;
-        }
+    .aurora-bg {
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 22% 24%, var(--mesh-a), transparent 44%),
+        radial-gradient(circle at 78% 76%, var(--mesh-b), transparent 46%);
+      filter: blur(42px);
+      animation: meshDrift 11s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        .dots span:nth-child(1) { background: var(--green); animation-delay: 0s; }
-        .dots span:nth-child(2) { background: var(--red); animation-delay: 0.25s; }
-        .dots span:nth-child(3) { background: var(--violet); animation-delay: 0.5s; }
+    .orb {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
 
-        .title {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
-        }
+    .orb.ready { opacity: 1; }
 
-        .desc {
-            font-size: 13.5px;
-            line-height: 1.55;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-        }
+    .orb-one {
+      width: 170px;
+      height: 170px;
+      top: 12%;
+      left: 5%;
+      background: radial-gradient(circle, var(--mesh-a), transparent 72%);
+      animation: orbFloatA 7.5s ease-in-out infinite;
+    }
 
-        .highlights {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-bottom: 22px;
-            text-align: left;
-        }
+    .orb-two {
+      width: 210px;
+      height: 210px;
+      bottom: 10%;
+      right: 4%;
+      background: radial-gradient(circle, var(--mesh-b), transparent 72%);
+      animation: orbFloatB 9s ease-in-out 0.9s infinite;
+    }
 
-        .hl-box {
-            background: var(--bg-base);
-            border: 1px solid var(--border-line);
-            border-radius: 11px;
-            padding: 10px 12px;
-        }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-accent);
+      border-radius: 22px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 5;
+      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, borderBreath 4.2s ease-in-out 0.6s infinite;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
 
-        .hl-label {
-            font-size: 11px;
-            color: var(--text-secondary);
-        }
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      animation: sheenSweep 5.8s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite;
+      pointer-events: none;
+    }
 
-        .hl-val {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-top: 2px;
-        }
+    .rj-mark {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 11.5px;
+      letter-spacing: 2.6px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
 
-        .cta-btn {
-            width: 100%;
-            padding: 14px 20px;
-            border: none;
-            border-radius: 11px;
-            background: var(--cta-bg);
-            color: #ffffff;
-            font-family: 'Inter', sans-serif;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: background-color 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
-        }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border-line);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--highlight);
+      margin-bottom: 16px;
+    }
 
-        .cta-btn:hover {
-            background: var(--cta-hover);
-        }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--highlight);
+      animation: pulseBeat 1.8s ease-in-out infinite;
+    }
 
-        .cta-btn:active {
-            transform: scale(0.985);
-        }
+    .title {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 9px;
+      transition: opacity 0.2s ease;
+    }
 
-        .hp-trap {
-            opacity: 0;
-            position: absolute;
-            top: -9999px;
-            left: -9999px;
-            height: 0;
-            width: 0;
-            pointer-events: none;
-        }
-    </style>
+    .desc {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .cell {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+
+    .cell:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+    }
+
+    .cell-k { font-size: 11px; color: var(--text-sub); }
+    .cell-v { font-size: 13px; font-weight: 600; color: var(--text-main); margin-top: 2px; }
+
+    .cta-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 26px -6px var(--accent-glow);
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.22s ease,
+        box-shadow 0.28s ease,
+        opacity 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -6px var(--accent-glow);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.975);
+    }
+
+    .trap-link {
+      opacity: 0;
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+      height: 0;
+      width: 0;
+      pointer-events: none;
+    }
+  </style>
 </head>
-<body>
-    <a href="#verify" class="hp-trap" id="honeypot" tabindex="-1" aria-hidden="true">Continue</a>
+<body class="theme-pred-desk">
+  <a href="#check" class="trap-link" id="trapLink" tabindex="-1" aria-hidden="true">Continue</a>
 
-    <div class="ambient-orb orb-left" id="orbLeft" aria-hidden="true"></div>
-    <div class="ambient-orb orb-right" id="orbRight" aria-hidden="true"></div>
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <div class="orb orb-one" id="orbOne" aria-hidden="true"></div>
+  <div class="orb orb-two" id="orbTwo" aria-hidden="true"></div>
 
-    <main class="card">
-        <div class="mode-pill">
-            <span class="dots">
-                <span></span>
-                <span></span>
-                <span></span>
-            </span>
-            <span>Colour Market Desk</span>
-        </div>
+  <main class="card" id="mainCard">
+    <div class="rj-mark">NSE RJ26</div>
+    <div class="tag-pill">
+      <span class="live-dot"></span>
+      <span id="themeBadge">Colour Prediction Desk</span>
+    </div>
 
-        <h1 class="title">DEV PDF KING</h1>
-        <p class="desc">Structured colour chart updates, timing notes, and channel access in one clean place.</p>
+    <h1 class="title" id="mainTitle">DEV PDF KING</h1>
+    <p class="desc" id="mainDesc">Structured colour chart updates, session timing notes, and channel access in one clean place.</p>
 
-        <div class="highlights">
-            <div class="hl-box">
-                <div class="hl-label">Session Format</div>
-                <div class="hl-val">Daily Guides</div>
-            </div>
-            <div class="hl-box">
-                <div class="hl-label">Channel Access</div>
-                <div class="hl-val">Instant Telegram</div>
-            </div>
-        </div>
+    <div class="grid-2">
+      <div class="cell">
+        <div class="cell-k" id="box1Label">Session Format</div>
+        <div class="cell-v" id="box1Value">Daily Guides</div>
+      </div>
+      <div class="cell">
+        <div class="cell-k" id="box2Label">Channel Access</div>
+        <div class="cell-v" id="box2Value">Instant Telegram</div>
+      </div>
+    </div>
 
-        <button id="joinBtn" class="cta-btn" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-            </svg>
-            <span id="btnText">Join Telegram</span>
-        </button>
-    </main>
+    <button id="joinAction" class="cta-btn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      <span id="btnLabel">Join Telegram</span>
+    </button>
+  </main>
 
-    <script>
-        (function () {
-            const PIXEL_ID = "1508911214333378";
-            // Base64 for https://t.me/+LPSfrsCSJ25mNzY1
-            const TARGET_B64 = "aHR0cHM6Ly90Lm1lLytMUFNmcnNDU0oyNW1Oelkx";
-            const MIN_DWELL_MS = 650;
-            const openedAt = Date.now();
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getDatabase, ref, get, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-            let isBot = false;
-            let pixelInitialized = false;
-            let redirected = false;
+    const firebaseConfig = {
+      apiKey: "AIzaSyA460iWlzdbX8G2iFGGThXReVF5xzW1ZWQ",
+      authDomain: "rr-rental.firebaseapp.com",
+      databaseURL: "https://rr-rental-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "rr-rental",
+      storageBucket: "rr-rental.firebasestorage.app",
+      messagingSenderId: "69307478861",
+      appId: "1:69307478861:web:f237ad774f2bf4c20ffd04",
+      measurementId: "G-KX7F2GDHX2"
+    };
 
-            setTimeout(() => {
-                document.getElementById("orbLeft")?.classList.add("ready");
-                document.getElementById("orbRight")?.classList.add("ready");
-            }, 1300);
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
 
-            function isAutomatedBot() {
-                const ua = (navigator.userAgent || "").toLowerCase();
-                const signatures = [
-                    "bot", "crawl", "spider", "facebookexternalhit", "facebot",
-                    "headless", "puppeteer", "playwright", "selenium", "phantomjs",
-                    "curl", "wget", "python", "scrapy", "httpclient", "preview"
-                ];
+    const FALLBACK_PIXEL = "1868464414164170";
+    const FALLBACK_LINK = "https://t.me/+LPSfrsCSJ25mNzY1";
+    const MIN_STAY_MS = 650;
+    const startClock = Date.now();
 
-                if (navigator.webdriver === true) return true;
-                if (!navigator.languages || navigator.languages.length === 0) return true;
-                if (window.outerWidth === 0 && window.outerHeight === 0) return true;
-                return signatures.some((sig) => ua.includes(sig));
-            }
+    const THEME_PRESETS = {
+      "pred-desk": {
+        bodyClass: "theme-pred-desk",
+        badge: "Colour Prediction Desk",
+        title: "DEV PDF KING",
+        desc: "Structured colour chart updates, session timing notes, and channel access in one clean place.",
+        box1Label: "Session Format",
+        box1Value: "Daily Guides",
+        box2Label: "Channel Access",
+        box2Value: "Instant Telegram",
+        cta: "Join Telegram"
+      },
+      "pred-pro": {
+        bodyClass: "theme-pred-pro",
+        badge: "Live Prediction Channel",
+        title: "DEV PDF KING",
+        desc: "Clean colour trend breakdowns and scheduled round notes for active channel members.",
+        box1Label: "Chart Updates",
+        box1Value: "Scheduled Rounds",
+        box2Label: "Desk Mode",
+        box2Value: "Direct Channel",
+        cta: "Enter Prediction Channel"
+      },
+      "agent-rj26": {
+        bodyClass: "theme-agent-rj26",
+        badge: "RJ26 Agent Onboarding",
+        title: "Join with RJ26 & Earn More Income",
+        desc: "Partner with RJ26 for structured agent onboarding, direct support, and growth opportunities.",
+        box1Label: "Partner Program",
+        box1Value: "Join with RJ26",
+        box2Label: "Income Potential",
+        box2Value: "Earn More Income",
+        cta: "Apply as RJ26 Agent"
+      },
+      "agent-growth": {
+        bodyClass: "theme-agent-growth",
+        badge: "RJ26 Growth Desk",
+        title: "Join with RJ26 & Earn More Income",
+        desc: "Flexible working desk with clear onboarding steps and dedicated guidance for new agents.",
+        box1Label: "Work Style",
+        box1Value: "Flexible Hours",
+        box2Label: "Onboarding",
+        box2Value: "Fast Telegram Setup",
+        cta: "Join RJ26 Team"
+      }
+    };
 
-            if (isAutomatedBot()) {
-                isBot = true;
-            }
+    const urlTheme = new URLSearchParams(window.location.search).get("theme");
 
-            document.getElementById("honeypot")?.addEventListener("click", (e) => {
-                e.preventDefault();
-                isBot = true;
-            });
+    let blockedBot = false;
+    let pixelStarted = false;
+    let sentUser = false;
 
-            function initPixel() {
-                if (isBot || pixelInitialized) return;
-                pixelInitialized = true;
+    let siteData = {
+      linkB64: btoa(FALLBACK_LINK),
+      pixelId: FALLBACK_PIXEL,
+      theme: "pred-desk",
+      title: "",
+      desc: "",
+      badge: "",
+      cta: "",
+      clicks: 0
+    };
 
-                !(function (f, b, e, v, n, t, s) {
-                    if (f.fbq) return;
-                    n = f.fbq = function () {
-                        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-                    };
-                    if (!f._fbq) f._fbq = n;
-                    n.push = n;
-                    n.loaded = !0;
-                    n.version = "2.0";
-                    n.queue = [];
-                    t = b.createElement(e);
-                    t.async = !0;
-                    t.src = v;
-                    s = b.getElementsByTagName(e)[0];
-                    s.parentNode.insertBefore(t, s);
-                })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    setTimeout(() => {
+      document.getElementById("orbOne")?.classList.add("ready");
+      document.getElementById("orbTwo")?.classList.add("ready");
+    }, 900);
 
-                window.fbq("init", PIXEL_ID);
-                window.fbq("track", "PageView");
-            }
+    // Subtle pointer tilt on desktop without affecting mobile touch
+    const mainCard = document.getElementById("mainCard");
+    if (mainCard && window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("mousemove", (ev) => {
+        const rx = ((ev.clientY / window.innerHeight) - 0.5) * -4;
+        const ry = ((ev.clientX / window.innerWidth) - 0.5) * 5;
+        mainCard.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }, { passive: true });
+      window.addEventListener("mouseleave", () => {
+        mainCard.style.transform = "";
+      });
+    }
 
-            function handleHumanGesture(e) {
-                if (isBot) return;
-                if (e && e.isTrusted === false) {
-                    isBot = true;
-                    return;
-                }
-                if (!pixelInitialized) {
-                    initPixel();
-                }
-            }
+    function decodeUrl(encoded) {
+      try {
+        return decodeURIComponent(escape(atob(encoded || "")));
+      } catch (_) {
+        try {
+          return atob(encoded || "");
+        } catch (__) {
+          return FALLBACK_LINK;
+        }
+      }
+    }
 
-            window.addEventListener("touchstart", handleHumanGesture, { passive: true });
-            window.addEventListener("mousemove", handleHumanGesture, { passive: true });
-            window.addEventListener("scroll", handleHumanGesture, { passive: true });
+    function looksLikeBot() {
+      const agent = (navigator.userAgent || "").toLowerCase();
+      const flags = [
+        "bot", "crawl", "spider", "facebookexternalhit", "facebot",
+        "headless", "puppeteer", "playwright", "selenium", "phantomjs",
+        "curl", "wget", "python", "scrapy", "httpclient", "preview"
+      ];
+      if (navigator.webdriver === true) return true;
+      if (!navigator.languages || navigator.languages.length === 0) return true;
+      if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+      return flags.some((item) => agent.includes(item));
+    }
 
-            document.getElementById("joinBtn")?.addEventListener("click", (e) => {
-                if (!e || e.isTrusted === false) {
-                    isBot = true;
-                    return;
-                }
+    if (looksLikeBot()) blockedBot = true;
 
-                const elapsed = Date.now() - openedAt;
-                if (isBot || isAutomatedBot() || elapsed < MIN_DWELL_MS || redirected) {
-                    return;
-                }
+    document.getElementById("trapLink")?.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      blockedBot = true;
+    });
 
-                redirected = true;
-                if (!pixelInitialized) {
-                    initPixel();
-                }
+    function startPixel() {
+      if (blockedBot || pixelStarted || !siteData.pixelId) return;
+      pixelStarted = true;
 
-                if (typeof window.fbq === "function") {
-                    const eventId = `ev_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-                    window.fbq("track", "Lead", {}, { eventID: eventId });
-                    window.fbq("track", "Subscribe", {}, { eventID: `sub_${eventId}` });
-                }
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
 
-                const btnTextEl = document.getElementById("btnText");
-                if (btnTextEl) btnTextEl.textContent = "Opening Telegram...";
+      window.fbq("init", siteData.pixelId);
+      window.fbq("track", "PageView");
+    }
 
-                const targetUrl = atob(TARGET_B64);
-                setTimeout(() => {
-                    window.location.href = targetUrl;
-                }, 450);
-            });
-        })();
-    </script>
+    function onTouchOrMove(ev) {
+      if (blockedBot) return;
+      if (ev && ev.isTrusted === false) {
+        blockedBot = true;
+        return;
+      }
+      if (!pixelStarted) startPixel();
+    }
+
+    window.addEventListener("touchstart", onTouchOrMove, { passive: true });
+    window.addEventListener("mousemove", onTouchOrMove, { passive: true });
+    window.addEventListener("scroll", onTouchOrMove, { passive: true });
+
+    function paintPage() {
+      const chosenKey = THEME_PRESETS[urlTheme]
+        ? urlTheme
+        : (THEME_PRESETS[siteData.theme] ? siteData.theme : "pred-desk");
+      const preset = THEME_PRESETS[chosenKey];
+
+      document.body.className = preset.bodyClass;
+
+      const finalBadge = (siteData.badge && siteData.badge.trim()) ? siteData.badge.trim() : preset.badge;
+      const finalTitle = (siteData.title && siteData.title.trim()) ? siteData.title.trim() : preset.title;
+      const finalDesc = (siteData.desc && siteData.desc.trim()) ? siteData.desc.trim() : preset.desc;
+      const finalCta = (siteData.cta && siteData.cta.trim()) ? siteData.cta.trim() : preset.cta;
+
+      document.getElementById("themeBadge").textContent = finalBadge;
+      document.getElementById("mainTitle").textContent = finalTitle;
+      document.getElementById("mainDesc").textContent = finalDesc;
+      document.getElementById("box1Label").textContent = preset.box1Label;
+      document.getElementById("box1Value").textContent = preset.box1Value;
+      document.getElementById("box2Label").textContent = preset.box2Label;
+      document.getElementById("box2Value").textContent = preset.box2Value;
+      if (!sentUser) document.getElementById("btnLabel").textContent = finalCta;
+      document.title = finalTitle;
+    }
+
+    function syncConfig(raw) {
+      if (!raw) return;
+      siteData = { ...siteData, ...raw };
+      paintPage();
+    }
+
+    onValue(ref(db, "nse_rj26_tracker/live_config"), (snap) => {
+      if (snap.exists()) syncConfig(snap.val());
+    });
+
+    get(ref(db, "nse_rj26_tracker/live_config")).then((snap) => {
+      if (snap.exists()) syncConfig(snap.val());
+    }).catch(() => {});
+
+    document.getElementById("joinAction")?.addEventListener("click", (ev) => {
+      if (!ev || ev.isTrusted === false) {
+        blockedBot = true;
+        return;
+      }
+      if (blockedBot || looksLikeBot() || (Date.now() - startClock) < MIN_STAY_MS || sentUser) {
+        return;
+      }
+
+      sentUser = true;
+      if (!pixelStarted) startPixel();
+
+      if (typeof window.fbq === "function") {
+        const tag = `ev_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        window.fbq("track", "Lead", {}, { eventID: tag });
+        window.fbq("track", "Subscribe", {}, { eventID: `sub_${tag}` });
+      }
+
+      runTransaction(ref(db, "nse_rj26_tracker/live_config/clicks"), (val) => (val || 0) + 1).catch(() => {});
+
+      const label = document.getElementById("btnLabel");
+      if (label) label.textContent = "Opening Telegram...";
+
+      const finalUrl = decodeUrl(siteData.linkB64);
+      setTimeout(() => {
+        window.location.href = finalUrl;
+      }, 450);
+    });
+
+    paintPage();
+  </script>
 </body>
 </html>
